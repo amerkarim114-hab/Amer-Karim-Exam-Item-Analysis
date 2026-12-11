@@ -1,0 +1,639 @@
+{
+  "project": "Amer Karim Exam Item Analysis",
+  "generated_by": "tools/gen-demo.ts",
+  "generated_at": "2026-12-11T11:24:18.235Z",
+  "source": "src/analysis.ts (TypeScript)",
+  "simulated": true,
+  "note": "The students are simulated with a seeded generator, not real exam data.",
+  "cases": [
+    {
+      "name": "Balanced test",
+      "arabic": "امتحان متوازن",
+      "note": "24 simulated students, 10 items from easy to hard. Every item discriminates positively and the test is internally consistent.",
+      "seed": 2027,
+      "students": 24,
+      "items": 10,
+      "spread": 1.4,
+      "difficulties": [
+        0.85,
+        0.8,
+        0.75,
+        0.7,
+        0.6,
+        0.55,
+        0.5,
+        0.4,
+        0.35,
+        0.25
+      ],
+      "result": {
+        "students": 24,
+        "items": 10,
+        "mean": 6.166666666666667,
+        "standardDeviation": 2.0144406207413397,
+        "reliability": 0.48214285714285704,
+        "itemResults": [
+          {
+            "index": 0,
+            "difficulty": 0.6666666666666666,
+            "discrimination": 0.24514516892272997,
+            "options": {
+              "A": 16,
+              "D": 3,
+              "C": 2,
+              "B": 3
+            },
+            "flags": []
+          },
+          {
+            "index": 1,
+            "difficulty": 0.75,
+            "discrimination": 0.2938824268298955,
+            "options": {
+              "A": 18,
+              "D": 1,
+              "C": 2,
+              "B": 3
+            },
+            "flags": []
+          },
+          {
+            "index": 2,
+            "difficulty": 0.6666666666666666,
+            "discrimination": 0.19364916731037088,
+            "options": {
+              "A": 16,
+              "C": 7,
+              "B": 1
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 3,
+            "difficulty": 0.7916666666666666,
+            "discrimination": 0.39735970711951313,
+            "options": {
+              "A": 19,
+              "D": 3,
+              "B": 1,
+              "C": 1
+            },
+            "flags": []
+          },
+          {
+            "index": 4,
+            "difficulty": 0.7083333333333334,
+            "discrimination": 0.058529512012495816,
+            "options": {
+              "A": 17,
+              "D": 5,
+              "C": 2
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 5,
+            "difficulty": 0.625,
+            "discrimination": 0.039792643994549015,
+            "options": {
+              "A": 15,
+              "C": 1,
+              "D": 7,
+              "B": 1
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 6,
+            "difficulty": 0.5833333333333334,
+            "discrimination": 0.27735009811261463,
+            "options": {
+              "A": 14,
+              "B": 5,
+              "C": 4,
+              "D": 1
+            },
+            "flags": []
+          },
+          {
+            "index": 7,
+            "difficulty": 0.5416666666666666,
+            "discrimination": 0.038738728579161816,
+            "options": {
+              "D": 5,
+              "A": 13,
+              "C": 3,
+              "B": 3
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 8,
+            "difficulty": 0.3333333333333333,
+            "discrimination": 0.11067971810589326,
+            "options": {
+              "A": 8,
+              "B": 7,
+              "C": 5,
+              "D": 4
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 9,
+            "difficulty": 0.5,
+            "discrimination": 0.3866945956182654,
+            "options": {
+              "A": 12,
+              "B": 6,
+              "D": 3,
+              "C": 3
+            },
+            "flags": []
+          }
+        ],
+        "flagged": 5
+      }
+    },
+    {
+      "name": "Test with a broken item",
+      "arabic": "امتحان فيه سؤال معطوب",
+      "note": "The same test with item 8 keyed the wrong way round: the best students get it wrong, so its discrimination goes negative and it is flagged.",
+      "seed": 2027,
+      "students": 24,
+      "items": 10,
+      "spread": 1.4,
+      "difficulties": [
+        0.85,
+        0.8,
+        0.75,
+        0.7,
+        0.6,
+        0.55,
+        0.5,
+        0.4,
+        0.35,
+        0.25
+      ],
+      "reverse": 7,
+      "result": {
+        "students": 24,
+        "items": 10,
+        "mean": 6.083333333333333,
+        "standardDeviation": 1.9763089590064795,
+        "reliability": 0.45763760049474306,
+        "itemResults": [
+          {
+            "index": 0,
+            "difficulty": 0.6666666666666666,
+            "discrimination": 0.21547290184283366,
+            "options": {
+              "A": 16,
+              "D": 3,
+              "C": 2,
+              "B": 3
+            },
+            "flags": []
+          },
+          {
+            "index": 1,
+            "difficulty": 0.75,
+            "discrimination": 0.15877683720748906,
+            "options": {
+              "A": 18,
+              "D": 1,
+              "C": 2,
+              "B": 3
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 2,
+            "difficulty": 0.6666666666666666,
+            "discrimination": 0.16360499775092216,
+            "options": {
+              "A": 16,
+              "C": 7,
+              "B": 1
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 3,
+            "difficulty": 0.7916666666666666,
+            "discrimination": 0.31687933014620334,
+            "options": {
+              "A": 19,
+              "D": 3,
+              "B": 1,
+              "C": 1
+            },
+            "flags": []
+          },
+          {
+            "index": 4,
+            "difficulty": 0.7083333333333334,
+            "discrimination": 0.08077443117420949,
+            "options": {
+              "A": 17,
+              "D": 5,
+              "C": 2
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 5,
+            "difficulty": 0.625,
+            "discrimination": 0.14923046264637027,
+            "options": {
+              "A": 15,
+              "C": 1,
+              "D": 7,
+              "B": 1
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 6,
+            "difficulty": 0.5833333333333334,
+            "discrimination": 0.34641016151377546,
+            "options": {
+              "A": 14,
+              "B": 5,
+              "C": 4,
+              "D": 1
+            },
+            "flags": []
+          },
+          {
+            "index": 7,
+            "difficulty": 0.4583333333333333,
+            "discrimination": -0.038738728579161795,
+            "options": {
+              "A": 11,
+              "B": 6,
+              "D": 4,
+              "C": 3
+            },
+            "flags": [
+              "negative discrimination",
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 8,
+            "difficulty": 0.3333333333333333,
+            "discrimination": 0.25083752328399417,
+            "options": {
+              "A": 8,
+              "B": 7,
+              "C": 5,
+              "D": 4
+            },
+            "flags": []
+          },
+          {
+            "index": 9,
+            "difficulty": 0.5,
+            "discrimination": 0.23755716907278984,
+            "options": {
+              "A": 12,
+              "B": 6,
+              "D": 3,
+              "C": 3
+            },
+            "flags": []
+          }
+        ],
+        "flagged": 5
+      }
+    },
+    {
+      "name": "Too easy",
+      "arabic": "امتحان سهل جدا",
+      "note": "Eight items almost everyone answers correctly. Difficulty is high, discrimination is weak, and the flags say so: the test does not separate students.",
+      "seed": 99,
+      "students": 24,
+      "items": 8,
+      "spread": 0.6,
+      "difficulties": [
+        0.97,
+        0.96,
+        0.95,
+        0.94,
+        0.93,
+        0.9,
+        0.88,
+        0.85
+      ],
+      "result": {
+        "students": 24,
+        "items": 8,
+        "mean": 6.125,
+        "standardDeviation": 1.3929168644626095,
+        "reliability": 0.30945711617980515,
+        "itemResults": [
+          {
+            "index": 0,
+            "difficulty": 0.75,
+            "discrimination": 0.01872186521005768,
+            "options": {
+              "C": 3,
+              "A": 18,
+              "D": 3
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 1,
+            "difficulty": 0.8333333333333334,
+            "discrimination": -0.14976038940722328,
+            "options": {
+              "A": 20,
+              "C": 1,
+              "B": 3
+            },
+            "flags": [
+              "negative discrimination",
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 2,
+            "difficulty": 0.875,
+            "discrimination": 0.17407765595569785,
+            "options": {
+              "A": 21,
+              "D": 1,
+              "C": 1,
+              "B": 1
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 3,
+            "difficulty": 0.9166666666666666,
+            "discrimination": 0.047507144424054557,
+            "options": {
+              "A": 22,
+              "D": 2
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 4,
+            "difficulty": 0.7083333333333334,
+            "discrimination": 0.06692775784049095,
+            "options": {
+              "A": 17,
+              "D": 1,
+              "B": 2,
+              "C": 4
+            },
+            "flags": [
+              "weak discrimination"
+            ]
+          },
+          {
+            "index": 5,
+            "difficulty": 0.7083333333333334,
+            "discrimination": 0.22518867455552247,
+            "options": {
+              "A": 17,
+              "C": 2,
+              "B": 4,
+              "D": 1
+            },
+            "flags": []
+          },
+          {
+            "index": 6,
+            "difficulty": 0.75,
+            "discrimination": 0.35626028096176116,
+            "options": {
+              "B": 2,
+              "A": 18,
+              "D": 2,
+              "C": 2
+            },
+            "flags": []
+          },
+          {
+            "index": 7,
+            "difficulty": 0.5833333333333334,
+            "discrimination": 0.2502373617088551,
+            "options": {
+              "C": 4,
+              "B": 3,
+              "A": 14,
+              "D": 3
+            },
+            "flags": []
+          }
+        ],
+        "flagged": 5
+      }
+    },
+    {
+      "name": "Wide ability range",
+      "arabic": "تفاوت كبير في المستوى",
+      "note": "A group with a wide spread of ability and items from 0.3 to 0.9. Reliability rises with the spread, which is what KR-20 measures.",
+      "seed": 7,
+      "students": 30,
+      "items": 12,
+      "spread": 2.6,
+      "difficulties": [
+        0.9,
+        0.85,
+        0.8,
+        0.7,
+        0.65,
+        0.6,
+        0.55,
+        0.5,
+        0.45,
+        0.4,
+        0.35,
+        0.3
+      ],
+      "result": {
+        "students": 30,
+        "items": 12,
+        "mean": 5.9,
+        "standardDeviation": 3.689220083918308,
+        "reliability": 0.8545961259414514,
+        "itemResults": [
+          {
+            "index": 0,
+            "difficulty": 0.6666666666666666,
+            "discrimination": 0.4006006367268762,
+            "options": {
+              "C": 1,
+              "B": 6,
+              "A": 20,
+              "D": 3
+            },
+            "flags": []
+          },
+          {
+            "index": 1,
+            "difficulty": 0.6666666666666666,
+            "discrimination": 0.5115789233287711,
+            "options": {
+              "D": 6,
+              "A": 20,
+              "C": 3,
+              "B": 1
+            },
+            "flags": []
+          },
+          {
+            "index": 2,
+            "difficulty": 0.6333333333333333,
+            "discrimination": 0.6492235075939191,
+            "options": {
+              "D": 4,
+              "B": 4,
+              "A": 19,
+              "C": 3
+            },
+            "flags": []
+          },
+          {
+            "index": 3,
+            "difficulty": 0.4666666666666667,
+            "discrimination": 0.561571388174273,
+            "options": {
+              "B": 7,
+              "D": 6,
+              "A": 14,
+              "C": 3
+            },
+            "flags": []
+          },
+          {
+            "index": 4,
+            "difficulty": 0.5,
+            "discrimination": 0.5401080324108036,
+            "options": {
+              "C": 7,
+              "D": 7,
+              "A": 15,
+              "B": 1
+            },
+            "flags": []
+          },
+          {
+            "index": 5,
+            "difficulty": 0.5333333333333333,
+            "discrimination": 0.43737855615981597,
+            "options": {
+              "B": 7,
+              "D": 2,
+              "A": 16,
+              "C": 5
+            },
+            "flags": []
+          },
+          {
+            "index": 6,
+            "difficulty": 0.43333333333333335,
+            "discrimination": 0.7223629325829293,
+            "options": {
+              "D": 8,
+              "C": 7,
+              "A": 13,
+              "B": 2
+            },
+            "flags": []
+          },
+          {
+            "index": 7,
+            "difficulty": 0.43333333333333335,
+            "discrimination": 0.37315450810662526,
+            "options": {
+              "C": 7,
+              "D": 4,
+              "A": 13,
+              "B": 6
+            },
+            "flags": []
+          },
+          {
+            "index": 8,
+            "difficulty": 0.5,
+            "discrimination": 0.41271786619911877,
+            "options": {
+              "D": 9,
+              "A": 15,
+              "B": 3,
+              "C": 3
+            },
+            "flags": []
+          },
+          {
+            "index": 9,
+            "difficulty": 0.4,
+            "discrimination": 0.5731258759205871,
+            "options": {
+              "D": 8,
+              "A": 12,
+              "C": 6,
+              "B": 4
+            },
+            "flags": []
+          },
+          {
+            "index": 10,
+            "difficulty": 0.3333333333333333,
+            "discrimination": 0.46678846049134387,
+            "options": {
+              "C": 8,
+              "A": 10,
+              "D": 6,
+              "B": 6
+            },
+            "flags": []
+          },
+          {
+            "index": 11,
+            "difficulty": 0.3333333333333333,
+            "discrimination": 0.6963835187266483,
+            "options": {
+              "B": 6,
+              "A": 10,
+              "D": 9,
+              "C": 5
+            },
+            "flags": []
+          }
+        ],
+        "flagged": 0
+      }
+    }
+  ]
+}
