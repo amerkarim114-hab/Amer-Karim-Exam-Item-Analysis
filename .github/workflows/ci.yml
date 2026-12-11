@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Build
+        run: npm run build
+      - name: Test suite
+        run: npm test
+      - name: CLI on a known test
+        run: |
+          cat > sample.json <<'JSON'
+          {"answers": [[1,1,1,1],[1,1,1,0],[1,1,0,0],[1,0,0,0],[0,0,0,0]]}
+          JSON
+          node dist/src/cli.js --file sample.json --json > out.json
+          node -e '
+            const d = require("./out.json");
+            if (d.status !== "ok") { console.error(d); process.exit(1); }
+            const p = d.itemResults.map(i => i.difficulty);
+            const want = [0.8, 0.6, 0.4, 0.2];
+            for (let i = 0; i < want.length; i += 1) {
+              if (Math.abs(p[i] - want[i]) > 1e-12) { console.error("difficulty", p); process.exit(1); }
+            }
+            if (!(d.itemResults[0].discrimination > 0)) { console.error("discrimination"); process.exit(1); }
+            if (!(d.reliability !== null)) { console.error("reliability"); process.exit(1); }
+            console.log("cli ok");
+          '
+      - name: Bad input is rejected
+        run: |
+          echo '{"answers": [[1,2],[0,1]]}' > bad.json
+          if node dist/src/cli.js --file bad.json; then
+            echo "an answer of 2 was accepted"; exit 1
+          fi
+          echo "rejection ok"
+      - name: Demo data comes from the analysis
+        run: |
+          npm run demo
+          node -e '
+            const d = require("./demo_data.json");
+            if (d.cases.length !== 4) { console.error("cases", d.cases.length); process.exit(1); }
+            if (d.simulated !== true) { console.error("simulation flag missing"); process.exit(1); }
+            for (const c of d.cases) {
+              if (c.result.itemResults.length !== c.items) { console.error(c.name); process.exit(1); }
+            }
+            console.log("demo ok");
+          '
