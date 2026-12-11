@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim Exam Item Analysis</title>
+<meta name="description" content="Amer Karim Exam Item Analysis: difficulty, discrimination, KR-20 reliability and distractor analysis for multiple choice exams.">
+<style>
+  :root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8fb;--accent:#0f766e;--good:#0f766e;--bad:#b91c1c;--warn:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{padding:28px 20px 18px;background:linear-gradient(180deg,#fff,#f7f8fb);border-bottom:1px solid var(--line)}
+  .brand b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:6px 0 4px;font-size:34px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0}
+  main{padding:22px 20px 40px}
+  .strip{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+  .card h2{margin:0;font-size:18px}
+  .card .ar{color:var(--muted);font-size:14px;margin:2px 0 10px}
+  .card p.note{margin:0 0 12px;color:#374151;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  th,td{padding:5px 6px;border-bottom:1px solid #f1f2f6;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+  .bar{height:7px;border-radius:4px;background:#e5e7eb;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+  .flag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#92400e;margin-left:4px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+  .metric{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .metric span{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .metric b{font-size:16px;font-variant-numeric:tabular-nums}
+  .sim{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 10px;margin-bottom:16px}
+  footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:13px}
+  code{background:#eef0f6;border-radius:5px;padding:1px 5px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><b>Amer Karim</b> <span style="color:#9ca3af">/</span> <span style="font-size:14px;color:var(--muted)">study team tools</span></div>
+  <h1>Exam Item Analysis</h1>
+  <p class="sub"><span style="font-size:17px;color:#374151">تحليل أسئلة الامتحان: الصعوبة والتمييز والثبات</span> · difficulty, discrimination, KR-20 and distractors</p>
+</div></header>
+<main class="wrap">
+  <div class="strip" id="strip"></div>
+  <p class="sim" id="sim"></p>
+  <div id="cases"></div>
+  <footer>Every number comes from <code>src/analysis.ts</code> through <code>tools/gen-demo.ts</code>.
+    Built by <b>Amer Karim</b> · MIT License ·
+    <a href="https://github.com/amerkarim114-hab/Amer-Karim-Exam-Item-Analysis">source</a></footer>
+</main>
+<script>
+const n = (v, d = 2) => (typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—");
+
+function card(c) {
+  const r = c.result;
+  const rows = r.itemResults.map((item) => {
+    const colour = item.discrimination < 0 ? "var(--bad)" : item.discrimination < 0.2 ? "var(--warn)" : "var(--good)";
+    const flags = item.flags.map(f => `<span class="flag">${f}</span>`).join("");
+    const options = item.options
+      ? Object.entries(item.options).sort().map(([k, v]) => `${k}:${v}`).join(" ")
+      : "—";
+    return `<tr>
+      <td>${item.index + 1}${flags}</td>
+      <td><div class="bar"><i style="width:${(item.difficulty * 100).toFixed(1)}%;background:${colour}"></i></div>${n(item.difficulty, 2)}</td>
+      <td style="color:${colour};font-weight:600">${n(item.discrimination, 3)}</td>
+      <td>${options}</td></tr>`;
+  }).join("");
+  return `<article class="card">
+    <h2>${c.name}</h2>
+    <p class="ar">${c.arabic}</p>
+    <p class="note">${c.note}</p>
+    <div class="metrics">
+      <div class="metric"><span>students</span><b>${r.students}</b></div>
+      <div class="metric"><span>items</span><b>${r.items}</b></div>
+      <div class="metric"><span>mean score</span><b>${n(r.mean, 2)}</b></div>
+      <div class="metric"><span>sd</span><b>${n(r.standardDeviation, 2)}</b></div>
+      <div class="metric"><span>KR-20</span><b>${r.reliability === null ? "—" : n(r.reliability, 3)}</b></div>
+      <div class="metric"><span>flagged</span><b>${r.flagged}/${r.items}</b></div>
+    </div>
+    <table><thead><tr><th>item</th><th>difficulty</th><th>discrimination</th><th>options</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+  </article>`;
+}
+
+fetch("demo_data.json").then(res => res.json()).then(d => {
+  const cases = d.cases || [];
+  document.getElementById("strip").innerHTML = [
+    `<span class="chip">tests <b>${cases.length}</b></span>`,
+    `<span class="chip">items <b>${cases.reduce((a, c) => a + c.items, 0)}</b></span>`,
+    `<span class="chip">flagged <b>${cases.reduce((a, c) => a + c.result.flagged, 0)}</b></span>`,
+  ].join("");
+  document.getElementById("sim").textContent = d.simulated
+    ? "The students in this demo are simulated with a seeded generator, not real exam data. " + (d.note || "")
+    : "";
+  document.getElementById("cases").innerHTML = cases.map(card).join("") +
+    `<p class="sub" style="font-size:13px">Generated ${d.generated_at} from ${d.source}.</p>`;
+}).catch(e => {
+  document.getElementById("cases").innerHTML = `<p class="sub">The data file did not load (${e.message}).</p>`;
+});
+</script>
+</body>
+</html>
