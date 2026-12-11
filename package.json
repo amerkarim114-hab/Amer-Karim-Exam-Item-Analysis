@@ -1,0 +1,16 @@
+{
+  "name": "amer-karim-exam-item-analysis",
+  "version": "1.0.0",
+  "description": "Exam item analysis: difficulty, discrimination, KR-20 and distractors. By Amer Karim",
+  "type": "module",
+  "license": "MIT",
+  "author": "Amer Karim",
+  "main": "dist/src/analysis.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "demo": "npm run build && node dist/tools/gen-demo.js"
+  },
+  "devDependencies": { "typescript": "^5.6.0", "@types/node": "^22.0.0" },
+  "engines": { "node": ">=18" }
+}
