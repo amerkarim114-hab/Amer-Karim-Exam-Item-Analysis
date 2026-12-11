@@ -85,7 +85,8 @@ const cases = specs.map((spec) => {
     options.push(optRow);
   }
   const result = analyseTest(answers, options);
-  return { ...spec, answers, options, result };
+  // the raw matrices are not shipped: the page only needs the analysis
+  return { ...spec, result };
 });
 
 const payload = {
